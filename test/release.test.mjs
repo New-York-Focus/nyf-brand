@@ -59,10 +59,12 @@ test("site: header.html and footer.html are one marked element each", () => {
 
 // An unclosed block hides every rule after it: an unclosed `@media (max-width:999px){` once left the 2026 election
 // results' home page unstyled (2026-11-03). That project checked its own brand.css; since brand.css comes from here,
-// the check is here, for src/ and every released CSS file.
+// the check is here, for the CSS in src/ and every released CSS file.
 test("CSS closes every block", () => {
   const files = [
     "src/brand/brand.css",
+    "src/site/header.css",
+    "src/site/footer.css",
     ...versions("brand").map((n) => `${TRACKS.brand}/v${n}/brand.css`),
     ...versions("site").map((n) => `${TRACKS.site}/v${n}/site.css`),
   ];
