@@ -1,0 +1,18 @@
+// The Worker's settings: every deploy (Workers Builds, on each merge to main) applies them.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nyf-brand",
+  "compatibility_date": "2026-10-13",
+  // Static files: public/brand/… is served at nysfocus.com/brand/…, and the nyf-interactives router reads the site's
+  // header and footer from it through a service binding. Files are served at their exact names ("html_handling": "none":
+  // header.html stays header.html, never redirected to header), without running any code. Only a request no file
+  // matches runs worker/index.js: a 404 that isn't cached.
+  "main": "worker/index.js",
+  "assets": { "directory": "public", "html_handling": "none", "not_found_handling": "none" },
+  // The only route. Every other path on nysfocus.com goes to Craft (and /interactives/* to the router) as before.
+  "routes": [{ "pattern": "nysfocus.com/brand/*", "zone_name": "nysfocus.com" }],
+  // workers.dev and Previews show a branch's files before they're merged (noindex, from public/_headers).
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true }
+}

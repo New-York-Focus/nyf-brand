@@ -1,0 +1,20 @@
+# Every file here is public, read by nysfocus.com pages (and their workers.dev and pages.dev previews, hence CORS). A
+# released version (v1, v2…) never changes (npm test), so browsers and Cloudflare keep it for a year. The two current.json
+# files change when a version is released or rolled back, and the preview page may, so they're kept 5 minutes.
+/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
+
+/brand/current.json
+  ! Cache-Control
+  Cache-Control: public, max-age=300
+
+/brand/site/current.json
+  ! Cache-Control
+  Cache-Control: public, max-age=300
+
+/brand/site/preview.html
+  ! Cache-Control
+  Cache-Control: public, max-age=300
