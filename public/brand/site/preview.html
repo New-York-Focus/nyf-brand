@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site header and footer preview · nyf-brand</title>
+<link rel="stylesheet" href="https://cloud.typography.com/14378/7423632/css/fonts.css" referrerpolicy="origin">
+<link rel="stylesheet" id="site-css">
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #0c2329; }
+  main { max-width: 760px; margin: 0 auto; padding: 96px 24px 64px; line-height: 1.5; }
+  code { background: #f6f5f2; padding: 0 4px; }
+</style>
+</head>
+<body>
+<div id="header"></div>
+<main>
+  <h1>Site header and footer, version <span id="v">…</span></h1>
+  <p>Check a release here before <code>site/current.json</code> moves to it: the menu (open and close it), Donate and Sign
+    Up, the footer's links, at phone and desktop widths. Another version: <code>?v=2</code>. The fonts load only on
+    nysfocus.com; a workers.dev preview shows the fallbacks.</p>
+  <p id="status"></p>
+</main>
+<div id="footer"></div>
+<script>
+  // Shows the version named by ?v= (else the current one) the way the router puts it in a page: header.html and
+  // footer.html as they are, and site.css linked. Its scripts are run again, since HTML put in by script doesn't run them.
+  (async () => {
+    const status = document.getElementById("status");
+    try {
+      const asked = new URLSearchParams(location.search).get("v");
+      const v = /^[1-9]\d*$/.test(asked || "") ? asked : (await (await fetch("current.json")).json()).version;
+      document.getElementById("v").textContent = v;
+      document.getElementById("site-css").href = `v${v}/site.css`;
+      for (const part of ["header", "footer"]) {
+        const res = await fetch(`v${v}/${part}.html`);
+        if (!res.ok) throw new Error(`v${v}/${part}.html: ${res.status}`);
+        const box = document.getElementById(part);
+        box.outerHTML = await res.text();
+      }
+      for (const old of document.querySelectorAll(".nyf-header script, .nyf-footer script")) {
+        const s = document.createElement("script");
+        s.textContent = old.textContent;
+        old.replaceWith(s);
+      }
+      status.textContent = "";
+    } catch (e) {
+      status.textContent = `Couldn't load it: ${e.message}`;
+    }
+  })();
+</script>
+</body>
+</html>
