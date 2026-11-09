@@ -14,5 +14,8 @@
   // workers.dev and Previews show a branch's files before they're merged (noindex, from public/_headers).
   "workers_dev": true,
   "preview_urls": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Previews (npx wrangler preview, which Workers Builds runs on a branch) need this block, even empty: there are no vars,
+  // bindings or secrets to give them safe values for.
+  "previews": {}
 }
