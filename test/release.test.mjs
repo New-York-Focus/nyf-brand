@@ -57,6 +57,26 @@ test("site: header.html and footer.html are one marked element each", () => {
   }
 });
 
+// An unclosed block hides every rule after it: an unclosed `@media (max-width:999px){` once left the 2026 election
+// results' home page unstyled (2026-11-03). That project checked its own brand.css; since brand.css comes from here,
+// the check is here, for src/ and every released CSS file.
+test("CSS closes every block", () => {
+  const files = [
+    "src/brand/brand.css",
+    ...versions("brand").map((n) => `${TRACKS.brand}/v${n}/brand.css`),
+    ...versions("site").map((n) => `${TRACKS.site}/v${n}/site.css`),
+  ];
+  for (const f of files) {
+    const css = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
+    let depth = 0;
+    for (const ch of css) {
+      if (ch === "{") depth++;
+      else if (ch === "}") assert.ok(--depth >= 0, `${f}: a } with no block open`);
+    }
+    assert.equal(depth, 0, `${f}: ${depth} block(s) left open`);
+  }
+});
+
 test("sync writes where releases read", () => {
   for (const p of Object.values(PARTS)) for (const f of [p.html, p.css, p.js].filter(Boolean)) assert.ok(existsSync(f), f);
 });
