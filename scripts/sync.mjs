@@ -24,7 +24,9 @@ export const PARTS = {
 };
 
 async function get(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+  // Named as one of our tools: nysfocus.com's bot protection (Super Bot Fight Mode, on since 2026-11-10) blocks Node's
+  // default client, and its firewall lets a user agent with "nyf-" in it through
+  const r = await fetch(url, { headers: { "user-agent": "nyf-brand-sync (+https://github.com/New-York-Focus/nyf-brand)" }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.text();
 }
