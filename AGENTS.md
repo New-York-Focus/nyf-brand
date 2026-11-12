@@ -43,3 +43,6 @@ A merge to `main` deploys: check `https://nysfocus.com/brand/…` afterwards.
   2026 election results; each project keeps its own list of links. Kyle
 - 2026-11-09 · The daily check against nysfocus.com opens an issue, as the template's did; a person syncs, releases,
   checks the preview and moves `current.json`, in two PRs. Claude, with Kyle's plan
+- 2026-11-12 · The header and footer check names itself to nysfocus.com (user agent `nyf-brand-sync`): the site's Super Bot
+  Fight Mode, on since 2026-11-10, blocks Node's default client, and its firewall lets `nyf-` through for New York Focus's
+  own tools (as the template's builds, `nyf-build`). Its daily runs had failed on an HTTP 403, not a changed header. Claude, with Kyle
