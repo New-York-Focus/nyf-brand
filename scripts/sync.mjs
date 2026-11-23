@@ -117,8 +117,8 @@ function partHtml(home, tag) {
 // The header's menu runs on Alpine.js on the site. Its attributes become data-nyf-* ones that brand/header.js reads:
 // :class="{ 'a': !open, 'b': open }" → data-nyf-closed="a" data-nyf-open="b"; @click="open = !open" → data-nyf-toggle.
 // The site adds "smaller" to <header> once the reader scrolls; here it is always there, for the short version.
-// Until nysfocus.com fixes them, two accessibility gaps are patched: images without alt (the menu icons, which the
-// button's own label describes) get alt="", and the logo link, an SVG with no text, gets a name.
+// Until nysfocus.com fixes them, two accessibility gaps are patched where the site leaves them: images without alt (the
+// menu icons; the site gives them alt="" since 2026-11-22) get alt="", and the logo link, an SVG with no text, gets a name.
 // The site's promo banner over its header (2026-11-04: "Follow live results… on our realtime election tracker", a link
 // on a dark band, one for wide screens and one for phones) isn't part of the short header (Decisions): it's dropped,
 // with the room the site makes for it (the nav's top padding, and as much off the fixed bar's offset), so a banner
