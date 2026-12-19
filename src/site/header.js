@@ -14,4 +14,10 @@
   };
   show();
   root.querySelectorAll("[data-nyf-toggle]").forEach((b) => b.addEventListener("click", () => { open = !open; show(); }));
+  // Escape closes the menu and puts focus back on its button, as on nysfocus.com.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !open) return;
+    open = false; show();
+    root.querySelector("[data-nyf-toggle]")?.focus();
+  });
 })();

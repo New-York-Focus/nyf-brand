@@ -117,8 +117,11 @@ function partHtml(home, tag) {
 // The header's menu runs on Alpine.js on the site. Its attributes become data-nyf-* ones that brand/header.js reads:
 // :class="{ 'a': !open, 'b': open }" → data-nyf-closed="a" data-nyf-open="b"; @click="open = !open" → data-nyf-toggle.
 // The site adds "smaller" to <header> once the reader scrolls; here it is always there, for the short version.
-// Until nysfocus.com fixes them, two accessibility gaps are patched where the site leaves them: images without alt (the
-// menu icons; the site gives them alt="" since 2026-11-22) get alt="", and the logo link, an SVG with no text, gets a name.
+// @keydown.escape.window (Escape closes the menu and puts focus back on its button, x-ref="menuButton"; on the site since
+// 2026-12-19) is dropped with the other Alpine attributes: header.js does the same.
+// Until nysfocus.com fixes it, an accessibility gap is patched where the site leaves it: images without alt (the menu
+// icons; the site gives them alt="" since 2026-11-22) get alt="". (The logo link got a name here until the site gave it
+// one, hidden text, on 2026-12-19.)
 // The site's promo banner over its header (2026-11-04: "Follow live results… on our realtime election tracker", a link
 // on a dark band, one for wide screens and one for phones) isn't part of the short header (Decisions): it's dropped,
 // with the room the site makes for it (the nav's top padding, and as much off the fixed bar's offset), so a banner
@@ -143,10 +146,10 @@ function headerHtml(home) {
       return ` data-nyf-closed="${closed.join(" ").trim()}" data-nyf-open="${open.join(" ").trim()}"`;
     })
     .replace(/\s@click="open = !open"/g, " data-nyf-toggle")
-    .replace(/\s(?:x-data|x-state:on|x-state:off|x-description|x-bind:aria-expanded)="[^"]*"/g, "")
+    .replace(/\s@keydown\.escape\.window="[^"]*"/g, "")
+    .replace(/\s(?:x-data|x-ref|x-state:on|x-state:off|x-description|x-bind:aria-expanded)="[^"]*"/g, "")
     .replace(/\sx-cloak\b/g, "")
-    .replace(/<img\b(?![^>]*\balt=)/g, '<img alt=""')
-    .replace(/<a\b(?![^>]*\baria-label=)([^>]*\bclass="logo\b)/, '<a aria-label="New York Focus"$1');
+    .replace(/<img\b(?![^>]*\balt=)/g, '<img alt=""');
 }
 
 async function fromWebsite() {
